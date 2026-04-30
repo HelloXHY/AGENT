@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 多角色项目经理 + 自动开发 Agent</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="bg-glow one"></div>
+  <div class="bg-glow two"></div>
+
+  <main class="layout">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">AI Project Manager · Auto Dev Agent</p>
+        <h1>AI 多角色项目经理 + 自动开发 Agent</h1>
+        <p class="subtitle">
+          输入一个想法，让产品、架构、设计、前端、后端、测试多个 Agent 自动协作，生成开发方案和代码。
+        </p>
+      </div>
+      <div class="hero-card">
+        <strong>工作流</strong>
+        <span>想法 → 需求 → 架构 → UI → 代码 → 测试</span>
+      </div>
+    </header>
+
+    <section class="grid-main">
+      <aside class="card input-card">
+        <h2>启动项目</h2>
+        <label for="idea">项目想法</label>
+        <textarea id="idea" placeholder="例如：做一个 AI 记账 App，可以自动识别账单、分类消费、生成月度报告。"></textarea>
+
+        <label for="mode">运行模式</label>
+        <select id="mode">
+          <option value="auto">本地模拟 Agent，不消耗 API</option>
+          <option value="real">真实模型 Agent，需要 .env 配置 API Key</option>
+        </select>
+
+        <button id="startBtn">启动 Agent 团队</button>
+        <p id="hint" class="hint">首次运行建议使用本地模拟模式。</p>
+
+        <div class="agent-list" id="agentList"></div>
+      </aside>
+
+      <section class="card result-card">
+        <div class="result-header">
+          <div>
+            <h2>项目结果</h2>
+            <p id="projectMeta">还没有生成项目。</p>
+          </div>
+          <button id="refreshBtn" class="ghost">刷新历史</button>
+        </div>
+
+        <div id="logs" class="logs empty">运行日志会显示在这里。</div>
+
+        <div id="outputs" class="outputs"></div>
+
+        <div id="files" class="files"></div>
+      </section>
+    </section>
+
+    <section class="card history-card">
+      <h2>历史项目</h2>
+      <div id="history" class="history"></div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
